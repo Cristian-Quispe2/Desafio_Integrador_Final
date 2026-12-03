@@ -1456,9 +1456,9 @@ function runDeterioro(p,scenario){
 ========================================================= */
 
 function runOscilaciones(p,scenario){
-  const original={mass,damping,stiffness,x0,duration,dt};
-  let sensitivityDescription="";
  let {mass,damping,stiffness,x0,duration,dt}=p;
+ const original={mass,damping,stiffness,x0,duration,dt};
+ let sensitivityDescription="";
 if(scenario==="ESTRES"){
  damping*=.55;
  x0*=1.5;
@@ -1686,9 +1686,9 @@ function lebesgueConstant(xs,domainEnd,testX){
  return {maximum,testValue:testSum};
 }
 function runSensores(p,scenario){
-  const original={signal,noise,nodes,end};
-let sensitivityDescription="";
  let {signal,noise,nodes,end}=p;
+ const original={signal,noise,nodes,end};
+ let sensitivityDescription="";
  if(scenario==="ESTRES"){
  noise=Math.max(noise,.12);
  sensitivityDescription="Se incrementa el ruido de la señal para evaluar la precisión de la reconstrucción.";
